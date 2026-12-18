@@ -77,3 +77,10 @@ a{color:#ffe9a3}
 .rule-ar.playing{background:linear-gradient(145deg,rgba(255,233,163,.95),rgba(212,160,23,.95));color:#073b2d}
 .rule-ar.playing .ur{color:#073b2d}
 @media(max-width:430px){.takhti{grid-template-columns:repeat(4,1fr)}.takhti .cell{min-height:88px;padding:8px 1px}.letters .letter .ch{font-size:40px}.examples .ex .ar{font-size:29px}.examples .ex.wide .ar{font-size:28px}}
+
+.takhti-rows{margin-top:14px;border:2px solid rgba(255,233,163,.55);border-radius:18px;overflow:hidden;background:rgba(3,45,36,.45)}
+.trow{display:grid}
+.trow .cell{border:0;border-inline-start:1px solid rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#fff;font-family:inherit;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;padding:10px 2px;min-height:92px}
+.trow .cell .ar{font-family:'PDMS Saleem';font-size:32px;line-height:1.7;word-break:break-word}
+.trow .cell.playing{background:linear-gradient(145deg,rgba(255,233,163,.95),rgba(212,160,23,.95));color:#073b2d}
+@media(max-width:430px){.trow .cell{min-height:84px}.trow .cell .ar{font-size:27px}}
