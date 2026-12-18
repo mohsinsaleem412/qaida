@@ -1,0 +1,58 @@
+@font-face{font-family:'PDMS Kalam';src:url('fonts/pdms-kalam.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'PDMS Saleem';src:url('fonts/pdms-saleem-quranfont.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'PDMS Kalam',system-ui,sans-serif;color:#fff;min-height:100vh;padding:84px 14px 104px}
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(rgba(3,40,32,.72),rgba(3,30,38,.86)),url('wallpaper.webp') center/cover}
+.bg:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 0,rgba(245,197,66,.35),transparent 42%),radial-gradient(circle at 10% 90%,rgba(16,185,129,.35),transparent 45%)}
+.glass{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 12px 36px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+.top{position:fixed;top:10px;right:12px;left:12px;z-index:20;border-radius:24px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:11px}.logo{font-family:'PDMS Saleem';font-size:34px;line-height:1;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;color:#073b2d;background:linear-gradient(145deg,#ffe9a3,#d4a017);box-shadow:inset 0 1px 0 #fff}
+h1{font-size:25px;margin:0;line-height:1.25}.brand p{margin:0;opacity:.9;font-size:14px}
+main{max-width:760px;margin:0 auto}
+.hero{border-radius:30px;padding:24px 18px;text-align:center;margin-top:8px}
+.hero .big{font-family:'PDMS Saleem';font-size:76px;line-height:1.5;color:#ffe9a3;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.hero h2{font-size:30px;margin:2px 0}.hero p{font-size:18px;line-height:1.9;margin:6px 0}
+.gold-btn,.primary{font-family:inherit;border:0;border-radius:999px;padding:10px 18px;background:linear-gradient(145deg,#ffe9a3,#d4a017);color:#073b2d;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.hidden{display:none!important}
+.progress-wrap{margin:16px 2px}.progress-head{display:flex;justify-content:space-between;font-size:17px}
+.bar{height:15px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;border:1px solid rgba(255,255,255,.35)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#f5c542);border-radius:99px;transition:width .5s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.card{border-radius:24px;padding:16px;text-align:right;color:#fff;font-family:inherit;cursor:pointer;width:100%}
+.card:active{transform:scale(.98)}
+.card .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(245,197,66,.9);color:#073b2d;font-weight:800}
+.card h3{margin:8px 0 2px;font-size:21px;line-height:1.5}.card p{margin:0;opacity:.92;line-height:1.7;font-size:15px}
+.card .done{color:#a7f3d0;font-weight:700}
+.section-title{font-size:28px;margin:18px 4px 4px}.sub{opacity:.95;line-height:1.9;margin:0 4px 12px;font-size:17px}
+.panel{border-radius:28px;padding:18px;margin-top:14px}
+.note{border-radius:20px;padding:13px 15px;background:rgba(3,45,36,.55);border:1px solid rgba(255,233,163,.45);line-height:1.95;font-size:17px}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.letter{border-radius:22px;padding:12px 4px 9px;color:#fff;font-family:inherit;cursor:pointer;text-align:center}
+.letter .ch{font-family:'PDMS Saleem';font-size:52px;line-height:1.55;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+.letter .nm{font-size:16px}.letter .spk{color:#ffe9a3;font-size:14px}
+.detail{text-align:center}.detail .ch{font-family:'PDMS Saleem';font-size:110px;line-height:1.45;color:#ffe9a3}
+.detail h3{font-size:28px;margin:0}.detail p{font-size:18px;line-height:1.95}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.ex{border-radius:20px;padding:14px 6px;color:#fff;font-family:inherit;cursor:pointer;text-align:center}
+.ex .ar{font-family:'PDMS Saleem';font-size:40px;line-height:1.8;display:block}
+.ex .ur{font-size:15px;opacity:.95;line-height:1.6;display:block}
+.ex.wide{grid-column:span 3}.ex.wide .ar{font-size:36px}
+.rules{display:grid;gap:11px;margin-top:14px}
+.rule{border-radius:22px;padding:15px}.rule h4{margin:0 0 4px;font-size:21px;color:#ffe9a3}.rule p{margin:0;line-height:1.95;font-size:17px}
+.rule .ar{font-family:'PDMS Saleem';font-size:34px;line-height:1.8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ghost{font-family:inherit;border-radius:999px;padding:10px 17px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:17px;cursor:pointer}
+.bottom{position:fixed;bottom:12px;right:12px;left:12px;z-index:20;border-radius:26px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px;max-width:760px;margin:0 auto}
+.bottom button{font-family:inherit;background:transparent;border:0;color:#fff;font-size:16px;padding:7px 2px;border-radius:18px;cursor:pointer}
+.bottom button span{display:block;font-size:21px;line-height:1.2}
+.bottom button.active{background:linear-gradient(145deg,rgba(255,233,163,.95),rgba(212,160,23,.95));color:#073b2d;font-weight:800}
+.quiz-q{text-align:center}.quiz-q .ch{font-family:'PDMS Saleem';font-size:96px;line-height:1.5;color:#ffe9a3}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
+.opt{border-radius:22px;padding:16px;color:#fff;font-family:'PDMS Saleem';font-size:46px;cursor:pointer}
+.opt.correct{background:rgba(16,185,129,.65)}.opt.wrong{background:rgba(220,38,38,.6)}
+.score{display:flex;justify-content:space-between;font-size:19px}
+.stars{font-size:30px;color:#f5c542;letter-spacing:4px;text-align:center}
+.toast{position:fixed;bottom:104px;right:50%;transform:translateX(50%);z-index:30;background:#073b2d;border:1px solid #f5c542;color:#fff;padding:11px 20px;border-radius:999px;font-size:17px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.about{text-align:center;line-height:2;font-size:18px}.about .ar{font-family:'PDMS Saleem';font-size:40px;color:#ffe9a3}
+a{color:#ffe9a3}
+@media(max-width:430px){.letters{grid-template-columns:repeat(3,1fr)}.examples{grid-template-columns:repeat(2,1fr)}.ex.wide{grid-column:span 2}.grid{grid-template-columns:1fr 1fr}.card h3{font-size:19px}h1{font-size:22px}}
