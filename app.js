@@ -23,8 +23,8 @@ const GROUPS=[
 ['یرملون','ي ر م ل و ن','ادغام والے حروف'],
 ['سیٹی والے','ز س ص','سیٹی جیسی آواز'],
 ['ہم آواز حروف','س ـ ص، ت ـ ط، ذ ـ ز ـ ظ، ح ـ ه، ع ـ ء، ق ـ ك','فرق سن کر پہچانیں']];
-const LESSONS=[
-L('mufradat','مفردات','حروفِ تہجی، نام اور مخارج',{type:'letters',note:'ہر حرف پر دبائیں، آواز سنیں اور ساتھ ساتھ دہرائیں۔ حرف کا نام، مخارج اور آواز نیچے بھی آئے گی۔'}),
+let LESSONS=[
+L('mufradat','مفردات','حروفِ تہجی، نام اور مخارج',{type:'letters',note:'ہر حرف پر دبائیں، آواز وہیں چلے گی، نیا صفحہ نہیں کھلے گا۔ ساتھ ساتھ دہرائیں۔'}),
 L('murakkabat','مرکبات','ملے ہوئے حروف کی شکلیں',{type:'examples',note:'جب حروف آپس میں ملتے ہیں تو ان کی شکل بدل جاتی ہے۔ ہر مثال کو ہجے کر کے پڑھیں۔',items:[
 ex('با','با'),ex('تا','تا'),ex('ثا','ثا'),ex('جا','جیم الف'),ex('حا','حا الف'),ex('خا','خا الف'),ex('دا','دال الف'),ex('را','را الف'),ex('سا','سین الف'),ex('شا','شین الف'),ex('عا','عین الف'),ex('فا','فا الف'),ex('قا','قاف الف'),ex('كا','کاف الف'),ex('لا','لام الف'),ex('ما','میم الف'),ex('نا','نون الف'),ex('ها','ہا الف'),ex('يا','یا الف'),
 ex('بـ ـبـ ـب','با: شروع، درمیان، آخر',true),ex('عـ ـعـ ـع','عین: شروع، درمیان، آخر',true),ex('هـ ـهـ ـه','ہا: شروع، درمیان، آخر',true),ex('مـ ـمـ ـم','میم: شروع، درمیان، آخر',true),
@@ -92,20 +92,56 @@ ex('أَسْتَغْفِرُ اللَّهَ','میں اللہ سے معافی م
 ex('سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَٰهَ غَيْرُكَ','ثناء',true),
 ex('أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ','تعوذ',true),ex('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','تسمیہ',true)]})
 ];
+
+// PDF takhti order: split/merge and add mashq lessons, extras last
+(function(){
+  const by={}; LESSONS.forEach(l=>by[l.id]=l);
+  const khari=L('khari','کھڑی حرکات','کھڑی زبر، کھڑی زیر، الٹا پیش',{type:'examples',note:'کھڑی زبر ٰ، کھڑی زیر ٖ اور الٹا پیش ٗ مد کی آواز دیتے ہیں۔ ہر خانہ دائیں سے بائیں، ترتیب سے پڑھیں۔',items:[...tbl(['ٰ','ٖ','ٗ']),
+    ex('هٰذَا','یہ'),ex('ذٰلِكَ','وہ'),ex('الرَّحْمٰنُ','بڑا مہربان'),ex('إِلٰهٌ','معبود'),ex('مُوسٰى','موسیٰ علیہ السلام'),ex('عِيسٰى','عیسیٰ علیہ السلام')]});
+  const maddLeen=L('madd-leen','حروفِ مدہ و لین','الف واو یا مد، واو یا لین',{type:'examples',note:'حروفِ مدہ میں آواز ایک الف کے برابر کھینچیں۔ واو یا یا ساکن اور پہلے زبر ہو تو لین، نرمی سے پڑھیں۔',items:[
+    ...TBL.filter(c=>!'اوي'.includes(c)).flatMap(c=>[ex(c+'َا'),ex(c+'ِي'),ex(c+'ُو')]),
+    ...TBL.filter(c=>!'اوي'.includes(c)).flatMap(c=>[ex(c+'َوْ'),ex(c+'َيْ')])]});
+  const mashqMaddLeen=L('mashq-madd-leen','مشق مد و لین','کھڑی حرکات، مد اور لین کی مشق',{type:'examples',note:'اب الفاظ ملا کر پڑھیں۔ مد کھینچیں، لین نرم رکھیں۔ لفظ پر دبائیں تو آواز وہیں چلے گی۔',items:[
+    ex('قَالَ','اس نے کہا'),ex('قِيلَ','کہا گیا'),ex('يَقُولُ','وہ کہتا ہے'),ex('كِتَابٌ','کتاب'),ex('رَسُولٌ','رسول'),ex('عَلِيمٌ','جاننے والا'),
+    ex('خَوْفٌ','ڈر'),ex('بَيْتٌ','گھر'),ex('قَوْمٌ','قوم'),ex('لَيْلٌ','رات'),ex('يَوْمٌ','دن'),ex('عَيْنٌ','آنکھ'),
+    ex('سَمِيعٌ','سننے والا'),ex('بَصِيرٌ','دیکھنے والا'),ex('غَفُورٌ','بخشنے والا'),ex('شَكُورٌ','قدردان'),ex('هٰذَا','یہ'),ex('ذٰلِكَ','وہ')]});
+  const mashqSukoon=L('mashq-sukoon','مشق سکون','جزم والے الفاظ کی مشق',{type:'examples',note:'جزم والے حرف پر آواز روک کر اگلے حرف سے ملائیں۔ ہر لفظ ترتیب سے پڑھیں۔',items:[
+    ex('مِنْ','سے'),ex('عَنْ','بارے میں'),ex('لَمْ','نہیں'),ex('قَدْ','تحقیق'),ex('هَلْ','کیا'),ex('بَلْ','بلکہ'),ex('إِذْ','جب'),ex('اِقْرَأْ','پڑھو'),
+    ex('يَكْتُبْ','وہ لکھے'),ex('يَعْلَمْ','وہ جانے'),ex('تَعْلَمْ','تم جانو'),ex('أَنْعَمْتَ','تو نے انعام کیا'),
+    ex('مِنْهُمْ','ان میں سے'),ex('عَنْهُمْ','ان سے'),ex('لَمْ يَلِدْ','اس نے نہیں جنا',true),ex('وَلَمْ يُولَدْ','اور نہ وہ جنا گیا',true)]});
+  // jazm/shadd lessons become pure tables (words moved to mashq lessons)
+  by['jazm'].title='سکون یعنی جزم'; by['jazm'].desc='حرف کو روک کر پڑھنا';
+  by['jazm'].body.items=TBL.map(c=>ex('أَ'+c+'ْ'));
+  by['shadd'].title='تشدید'; by['shadd'].desc='شد والا حرف دو بار';
+  by['shadd'].body.items=tbl(['َّ','ِّ','ُّ']);
+  by['shadd-mix'].title='مشق تشدید'; by['shadd-mix'].desc='شد مع حرکات و تنوین';
+  by['jazm-shadd'].title='مشق تشدید مع سکون'; by['jazm-shadd'].desc='شد اور جزم دونوں کی مشق';
+  by['qawaid'].title='خاتمہ: اجرائے قواعد'; by['qawaid'].desc='قرآن پڑھنے کے عام قواعد';
+  LESSONS=[by.mufradat,by.murakkabat,by.muqattaat,by.harakat,by.tanween,by['harakat-tanween'],
+    khari,maddLeen,mashqMaddLeen,by.jazm,mashqSukoon,by.shadd,by['shadd-mix'],by['jazm-shadd'],
+    by['shadd-shadd'],by['shadd-madd'],by.qawaid,by.waqf,by.kalimat];
+})();
+
 const KEY='qaida-progress-v1';
 let state=JSON.parse(localStorage.getItem(KEY)||'{"done":[],"stars":0,"best":0,"quizPlayed":0}');
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 let view='home', current=null, selectedLetter=0;
 let quiz=null;
-function speak(text){
+let playingEl=null,playingTimer=null;
+function speak(text,el){
+  document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));
+  if(playingTimer)clearTimeout(playingTimer);
+  playingEl=el||null;
+  if(playingEl){playingEl.classList.add('playing');playingTimer=setTimeout(()=>{if(playingEl)playingEl.classList.remove('playing');},2600);}
   try{
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text);
     u.lang='ar-SA';u.rate=.72;u.pitch=1;
     const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ar'));
     if(v)u.voice=v;
+    const t0=Date.now();u.onend=u.onerror=()=>{const d=Math.max(0,1000-(Date.now()-t0));setTimeout(()=>{if(playingEl)playingEl.classList.remove('playing');},d);};
     speechSynthesis.speak(u);
-  }catch(e){toast('آواز اس آلے پر دستیاب نہیں');}
+  }catch(e){toast('آواز اس آلے پر دستیاب نہیں');if(playingEl)playingEl.classList.remove('playing');}
 }
 if('speechSynthesis' in window) speechSynthesis.getVoices();
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2200);}
@@ -144,23 +180,22 @@ function renderLesson(app){
   const idx=LESSONS.findIndex(l=>l.id===current), l=LESSONS[idx], b=l.body;
   let inner=`<button class="ghost" data-nav-go="lessons">→ اسباق</button><h2 class="section-title">${idx+1}. ${l.title}</h2><p class="sub">${l.desc}</p><div class="note">${b.note}</div>${LEGEND}`;
   if(b.type==='letters'){
-    const s=LETTERS[selectedLetter];
-    inner+=`<section class="panel glass detail"><div class="ch">${s[0]}</div><h3>${s[1]}</h3><p>مخرج: ${s[3]}</p><button class="primary" id="speakLetter">🔊 آواز سنیں</button></section>
-    <h3 class="section-title" style="font-size:23px">حروف کے گروپ</h3><div class="rules">${GROUPS.map(g=>`<div class="rule glass"><h4>${g[0]}</h4><div class="ar">${g[1]}</div><p>${g[2]}</p></div>`).join('')}</div>
-    <div class="letters">${LETTERS.map((x,i)=>`<button class="letter glass" data-letter="${i}"><span class="ch">${x[0]}</span><br><span class="nm">${x[1]}</span><br><span class="spk">🔊 سنیں</span></button>`).join('')}</div>`;
+    inner+=`<div class="takhti letters">${LETTERS.map((x,i)=>`<button class="cell letter" data-letter="${i}"><span class="ch">${x[0]}</span><span class="nm">${x[1]}</span></button>`).join('')}</div>
+    <div class="letter-info" id="letterInfo">حرف پر دبائیں، آواز وہیں چلے گی اور مخرج یہاں آئے گا۔</div>
+    <h3 class="section-title" style="font-size:23px">حروف کے گروپ</h3><div class="rules">${GROUPS.map(g=>`<div class="rule glass"><h4>${g[0]}</h4><div class="ar">${g[1]}</div><p>${g[2]}</p></div>`).join('')}</div>`;
   }else if(b.type==='examples'){
-    inner+=`<div class="examples">${b.items.map((x,i)=>`<button class="ex glass ${x.wide?'wide':''}" data-ex="${i}"><span class="ar">${colorize(x.ar)}</span>${x.ur?`<span class="ur">${x.ur}</span>`:''}<span class="ur">🔊</span></button>`).join('')}</div>`;
+    inner+=`<div class="takhti examples">${b.items.map((x,i)=>`<button class="cell ex ${x.wide?'wide':''}" data-ex="${i}"><span class="ar">${colorize(x.ar)}</span>${x.ur?`<span class="ur">${x.ur}</span>`:''}</button>`).join('')}</div>`;
   }else if(b.type==='rules'){
-    inner+=`<div class="rules">${b.items.map(x=>`<div class="rule glass"><h4>${x.h}</h4>${x.ar?`<div class="ar">${colorize(x.ar)}</div>`:''}<p>${x.p}</p></div>`).join('')}</div>`;
+    inner+=`<div class="rules">${b.items.map((x,i)=>`<div class="rule glass"><h4>${x.h}</h4>${x.ar?`<button class="rule-ar" data-rule-ar="${i}"><span class="ar">${colorize(x.ar)}</span><span class="ur">🔊 سنیں</span></button>`:''}<p>${x.p}</p></div>`).join('')}</div>`;
   }
   const done=state.done.includes(l.id);
   inner+=`<div class="actions"><button class="primary" id="doneBtn">${done?'✓ سبق مکمل ہے':'سبق مکمل نشان لگائیں'}</button>
   ${idx>0?`<button class="ghost" data-lesson="${LESSONS[idx-1].id}">پچھلا سبق</button>`:''}
   ${idx<LESSONS.length-1?`<button class="ghost" data-lesson="${LESSONS[idx+1].id}">اگلا سبق</button>`:`<button class="ghost" data-nav-go="quiz">مشق کریں ★</button>`}</div>`;
   app.innerHTML=inner;
-  const sl=$('#speakLetter'); if(sl)sl.onclick=()=>speak(LETTERS[selectedLetter][2]);
-  document.querySelectorAll('[data-letter]').forEach(btn=>btn.onclick=()=>{selectedLetter=+btn.dataset.letter;speak(LETTERS[selectedLetter][2]);render();});
-  document.querySelectorAll('[data-ex]').forEach(btn=>btn.onclick=()=>speak(b.items[+btn.dataset.ex].ar));
+  document.querySelectorAll('[data-letter]').forEach(btn=>btn.onclick=()=>{selectedLetter=+btn.dataset.letter;const x=LETTERS[selectedLetter];const info=$('#letterInfo');if(info)info.textContent=`${x[0]} — ${x[1]} • مخرج: ${x[3]}`;speak(x[2],btn);});
+  document.querySelectorAll('[data-ex]').forEach(btn=>btn.onclick=()=>speak(b.items[+btn.dataset.ex].ar,btn));
+  document.querySelectorAll('[data-rule-ar]').forEach(btn=>btn.onclick=()=>speak(b.items[+btn.dataset.ruleAr].ar,btn));
   $('#doneBtn').onclick=()=>{
     if(!state.done.includes(l.id)){state.done.push(l.id);save();toast('شاباش! سبق مکمل ✓');}
     if(idx<LESSONS.length-1){current=LESSONS[idx+1].id;}else{view='quiz';startQuiz();}
